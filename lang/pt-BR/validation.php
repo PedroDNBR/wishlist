@@ -152,6 +152,12 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'image_url' => [
+            'max' => 'O endereço da imagem encontrada nesse site tem mais de :max caracteres. Envie a imagem pelo botão de upload.',
+        ],
+        'url' => [
+            'max' => 'O link do produto tem mais de :max caracteres. Use um link mais curto.',
+        ],
     ],
 
     /*
@@ -206,6 +212,11 @@ return [
         'description' => 'descrição',
         'password_confirmation' => 'confirmação da senha',
         'current_password' => 'senha atual',
+        'url' => 'link do produto',
+        'image_url' => 'imagem',
+        'lowest_price' => 'preço',
+        'categories' => 'categorias',
+        'profile_picture' => 'foto de perfil',
     ],
 
 ];

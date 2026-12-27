@@ -152,6 +152,12 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+        'image_url' => [
+            'max' => 'The address of the image found on this site is longer than :max characters. Upload the image with the upload button instead.',
+        ],
+        'url' => [
+            'max' => 'The product link is longer than :max characters. Use a shorter link.',
+        ],
     ],
 
     /*
@@ -165,6 +171,13 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'url' => 'product link',
+        'image_url' => 'image',
+        'lowest_price' => 'price',
+        'categories' => 'categories',
+        'profile_picture' => 'profile picture',
+        'current_password' => 'current password',
+    ],
 
 ];

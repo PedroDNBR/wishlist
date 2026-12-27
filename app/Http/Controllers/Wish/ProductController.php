@@ -32,9 +32,9 @@ class ProductController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'url' => ['required', 'url', 'max:2048'],
+            'url' => ['required', 'url', 'max:255'],
             'lowest_price'  => ['required', 'string', 'max:255'],
-            'image_url'  => ['required', 'url', 'max:2048'],
+            'image_url'  => ['required', 'url', 'max:255'],
             'categories' => ['required', 'array'],
             'categories.*.id' => ['required', 'integer'],
         ]);
@@ -59,9 +59,9 @@ class ProductController extends Controller
         $this->checkUserCompatibility($product->user_id);
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'url' => ['required', 'url', 'max:2048'],
+            'url' => ['required', 'url', 'max:255'],
             'lowest_price'  => ['required', 'string', 'max:255'],
-            'image_url'  => ['required', 'url', 'max:2048'],
+            'image_url'  => ['required', 'url', 'max:255'],
             'categories' => ['required', 'array'],
             'categories.*.id' => ['required', 'integer'],
         ]);
@@ -79,7 +79,7 @@ class ProductController extends Controller
 
     public function getImage(Request $request, SafeUrl $safeUrl)
     {
-        $request->validate(['url' => ['required', 'url', 'max:2048']]);
+        $request->validate(['url' => ['required', 'url', 'max:255']]);
 
         abort_unless($safeUrl->isFetchable($request['url']), 422);
 

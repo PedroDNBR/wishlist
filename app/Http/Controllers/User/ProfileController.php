@@ -36,7 +36,7 @@ class ProfileController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'current_password' => ['required_with:password', 'current_password'],
             'password' => ['nullable', 'string', 'between:6,50', 'confirmed'],
-            'profile_picture' => ['nullable', 'url', 'max:2048'],
+            'profile_picture' => ['nullable', 'url', 'max:255'],
         ]);
 
         $user->fill($request->only('name', 'username', 'email', 'profile_picture'));

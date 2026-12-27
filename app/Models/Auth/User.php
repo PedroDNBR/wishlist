@@ -90,7 +90,7 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'unique:users,email'],
             'username' => ['required', 'string', 'unique:users,username'],
-            'profile_picture' => ['nullable', 'string', 'max:2048'],
+            'profile_picture' => ['nullable', 'string', 'max:255'],
         ];
     }
 
