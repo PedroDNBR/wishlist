@@ -191,6 +191,7 @@ export default function CreateProduct({ errors, categories }: CreateProductProps
   }
 
   const descriptionError = formErrors.description?.message as string | undefined;
+  const imageError = formErrors.image_url?.message as string | undefined;
 
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -222,6 +223,7 @@ export default function CreateProduct({ errors, categories }: CreateProductProps
                 <ImageSubmitContainer onClick={() => setIsModalOpen(true)}>
                   <MdFileUpload/> {t('inputs:image-upload')}
                 </ImageSubmitContainer>
+                <Error>{imageError}</Error>
 
                 <DescriptionEditorWrapper>
                   <DescriptionEditorContainer isError={!!descriptionError}>

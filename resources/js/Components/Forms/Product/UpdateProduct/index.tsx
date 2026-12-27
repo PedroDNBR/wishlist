@@ -183,6 +183,7 @@ export default function UpdateProduct({ errors, categories, product: editProduct
   }
 
   const descriptionError = formErrors.description?.message as string | undefined;
+  const imageError = formErrors.image_url?.message as string | undefined;
 
   const formattedCategories = () => {
     return editProduct.categories.filter(category => !productCategories.includes(category)).map((category: Category) => {
@@ -237,6 +238,7 @@ export default function UpdateProduct({ errors, categories, product: editProduct
                 <ImageSubmitContainer onClick={() => setIsModalOpen(true)}>
                   <MdFileUpload/> {t('inputs:image-upload')}
                 </ImageSubmitContainer>
+                <Error>{imageError}</Error>
 
                 <DescriptionEditorWrapper>
                   <DescriptionEditorContainer isError={!!descriptionError}>

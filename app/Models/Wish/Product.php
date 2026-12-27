@@ -70,9 +70,9 @@ class Product extends BaseModel
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'url' => ['required', 'url', 'max:255'],
+            'url' => ['required', 'url', 'max:2048'],
             'lowest_price'  => ['required', 'string', 'max:255'],
-            'image_url'  => ['required', 'url', 'max:255'],
+            'image_url'  => ['required', 'url', 'max:2048'],
             'user_id'  => ['required', 'integer'],
             'description' => ['nullable', 'string', 'max:1024'],
         ];
