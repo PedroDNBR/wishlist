@@ -98,6 +98,7 @@ export default function UpdateProduct({ errors, categories, product: editProduct
 
   async function getImage() {
     if (!productUrl) return;
+    if (productUrl === editProduct.url) return;
     try {
       const response = await axios.post('/api/image', { url: productUrl });
       if(response.data)
